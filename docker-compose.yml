@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # 1. The Python Backend
+  backend:
+    build: ./mcp-learning
+    ports:
+      - "8000:8000"
+    volumes:
+      # --- HOT RELOAD MAGIC ---
+      # This maps your Windows folder "./mcp-learning" to "/app" inside Docker.
+      # Any change you save in VS Code immediately exists inside the container.
+      - ./mcp-learning:/app
+
+      # Keep the workspace and data mapped as before
+      - ./mcp_workspace:/app/mcp_workspace
+      - ./mcp_data:/app/data
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+    # We override the Dockerfile CMD to add '--reload'
+    command: >
+      uvicorn ws_server.api_server:app  --host 0.0.0.0  --port 8000  --reload  --reload-dir ws_server  --reload-dir clients  --reload-dir servers
+    restart: always
+
+  # 2. The Next.js Frontend
+  frontend:
+    build: ./mcp-ui
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      # --- HOT RELOAD MAGIC ---
+      # Map your local UI code to the container
+      - ./mcp-ui:/app
+
+      # CRITICAL: This tells Docker "Use the node_modules INSIDE the container,
+      # do not overwrite them with the (possibly empty) ones from Windows".
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+    # Override command to run in Dev mode (Fast Refresh)
+    command: npm run dev
+    restart: always

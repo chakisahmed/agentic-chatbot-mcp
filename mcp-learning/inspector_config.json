@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+      "hello-world": {
+        "command": "python",
+        "args": ["-m servers.hello_world.server"]
+      }
+    }
+  }

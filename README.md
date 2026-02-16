@@ -58,11 +58,15 @@ graph TD
 
 | Chat Interface | File Explorer |
 |:---:|:---:|
-| ![Chat Interface](https://via.placeholder.com/600x400?text=Chat+Interface+Screenshot) | ![File Explorer](https://via.placeholder.com/600x400?text=File+Explorer+Screenshot) |
+| <img width="1039" height="594" alt="image" src="https://github.com/user-attachments/assets/bce78af8-bfa2-4e8f-a538-aa1ce1113e97" />
+
+| <img width="213" height="629" alt="image" src="https://github.com/user-attachments/assets/35fc9136-c36f-408d-95a9-5113060fb618" />
+ |
 
 | Debug Drawer | Tool Execution |
 |:---:|:---:|
-| ![Debug Drawer](https://via.placeholder.com/600x400?text=Debug+Drawer+Screenshot) | ![Tool Execution](https://via.placeholder.com/600x400?text=Tool+Execution+Screenshot) |
+| <img width="1912" height="423" alt="image" src="https://github.com/user-attachments/assets/88dc0c8e-c40a-4a95-9b34-f2f68d6994a7" />
+ | ![Tool Execution](https://via.placeholder.com/600x400?text=Tool+Execution+Screenshot) |
 
 ## 🚀 Getting Started
 

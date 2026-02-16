@@ -35,6 +35,35 @@ The project is organized as a monorepo with two main components:
   - Chat interface with tool invocation visualization.
   - Client-side MCP hooks and state management.
 
+### System Diagram
+
+```mermaid
+graph TD
+    Client[Next.js Frontend] <-->|WebSocket| WSS[WebSocket Server]
+    WSS -->|Message| Supervisor[Agent Supervisor]
+    Supervisor -->|Plan| Router[Tool Router]
+    
+    subgraph "MCP Servers"
+        Router <--> FS[File System]
+        Router <--> GH[GitHub]
+        Router <--> Browser[Browser Puppet]
+        Router <--> RAG[Local RAG]
+        Router <--> SQLite[SQLite Explorer]
+    end
+
+    Supervisor -->|Response| WSS
+```
+
+## 📸 Screenshots
+
+| Chat Interface | File Explorer |
+|:---:|:---:|
+| ![Chat Interface](https://via.placeholder.com/600x400?text=Chat+Interface+Screenshot) | ![File Explorer](https://via.placeholder.com/600x400?text=File+Explorer+Screenshot) |
+
+| Debug Drawer | Tool Execution |
+|:---:|:---:|
+| ![Debug Drawer](https://via.placeholder.com/600x400?text=Debug+Drawer+Screenshot) | ![Tool Execution](https://via.placeholder.com/600x400?text=Tool+Execution+Screenshot) |
+
 ## 🚀 Getting Started
 
 ### Prerequisites
